@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 /**
@@ -9,53 +9,64 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 export default function HorizontalSwipeCarousel({
   items = [],
   renderItem,
-  cardWidthClass = "w-[85vw] sm:w-[360px] md:w-[380px]",
+  cardWidthClass = 'w-[84vw] sm:w-[360px] md:w-[380px]',
   title,
   subtitle
 }) {
   const scrollRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [canScrollRight, setCanScrollRight] = useState(items.length > 1);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const checkScroll = () => {
-    if (!scrollRef.current) return;
-    const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
+  const checkScroll = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const { scrollLeft, scrollWidth, clientWidth } = el;
     setCanScrollLeft(scrollLeft > 10);
     setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
 
-    // Approximate active item index
-    const cardWidth = scrollRef.current.firstElementChild?.offsetWidth || 300;
-    const index = Math.round(scrollLeft / cardWidth);
-    setActiveIndex(Math.min(index, items.length - 1));
-  };
+    const children = Array.from(el.children);
+    if (children.length === 0) return;
+
+    let closestIndex = 0;
+    let minDist = Infinity;
+    children.forEach((child, idx) => {
+      const dist = Math.abs(child.offsetLeft - scrollLeft);
+      if (dist < minDist) {
+        minDist = dist;
+        closestIndex = idx;
+      }
+    });
+    setActiveIndex(closestIndex);
+  }, []);
 
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
     el.addEventListener('scroll', checkScroll, { passive: true });
+    window.addEventListener('resize', checkScroll, { passive: true });
     checkScroll();
-    return () => el.removeEventListener('scroll', checkScroll);
-  }, [items.length]);
-
-  const scrollByDirection = (direction) => {
-    if (!scrollRef.current) return;
-    const cardWidth = scrollRef.current.firstElementChild?.offsetWidth || 320;
-    const scrollAmount = direction === 'left' ? -cardWidth : cardWidth;
-    scrollRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-  };
+    return () => {
+      el.removeEventListener('scroll', checkScroll);
+      window.removeEventListener('resize', checkScroll);
+    };
+  }, [items.length, checkScroll]);
 
   const scrollToIndex = (index) => {
-    if (!scrollRef.current) return;
-    const cardWidth = scrollRef.current.firstElementChild?.offsetWidth || 320;
-    scrollRef.current.scrollTo({ left: index * cardWidth, behavior: 'smooth' });
+    const el = scrollRef.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(items.length - 1, index));
+    const target = el.children[clamped];
+    if (target) {
+      el.scrollTo({ left: target.offsetLeft, behavior: 'smooth' });
+    }
   };
 
   return (
     <div className="relative w-full">
       {/* Top Controls if title/subtitle provided */}
       {(title || subtitle) && (
-        <div className="flex items-end justify-between mb-6 px-1">
+        <div className="flex items-end justify-between gap-3 mb-5 px-0.5">
           <div>
             {subtitle && (
               <p className="text-xs font-bold uppercase tracking-widest text-[#8E620F] mb-1">
@@ -63,81 +74,88 @@ export default function HorizontalSwipeCarousel({
               </p>
             )}
             {title && (
-              <h3 className="text-2xl sm:text-3xl font-bold text-[#183D32]">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#183D32] tracking-tight leading-tight">
                 {title}
-              </h3>
+              </h2>
             )}
           </div>
 
           {/* Prev / Next Arrow Controls */}
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => scrollByDirection('left')}
-              disabled={!canScrollLeft}
-              className={`p-2.5 rounded-full border transition-all cursor-pointer ${
-                canScrollLeft
-                  ? 'border-[#183D32] bg-[#183D32] text-white hover:bg-[#C99A35] hover:text-[#102B23] shadow-xs'
-                  : 'border-stone-300 text-stone-300 opacity-40 cursor-not-allowed'
-              }`}
-              aria-label="Previous items"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => scrollByDirection('right')}
-              disabled={!canScrollRight}
-              className={`p-2.5 rounded-full border transition-all cursor-pointer ${
-                canScrollRight
-                  ? 'border-[#183D32] bg-[#183D32] text-white hover:bg-[#C99A35] hover:text-[#102B23] shadow-xs'
-                  : 'border-stone-300 text-stone-300 opacity-40 cursor-not-allowed'
-              }`}
-              aria-label="Next items"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
+          {items.length > 1 && (
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => scrollToIndex(activeIndex - 1)}
+                disabled={!canScrollLeft}
+                className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#183D32] ${
+                  canScrollLeft
+                    ? 'border-[#183D32] bg-[#183D32] text-white hover:bg-[#102B23] cursor-pointer shadow-xs'
+                    : 'border-stone-300 text-stone-400 bg-white/60 cursor-not-allowed'
+                }`}
+                aria-label="Previous item"
+              >
+                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToIndex(activeIndex + 1)}
+                disabled={!canScrollRight}
+                className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#183D32] ${
+                  canScrollRight
+                    ? 'border-[#183D32] bg-[#183D32] text-white hover:bg-[#102B23] cursor-pointer shadow-xs'
+                    : 'border-stone-300 text-stone-400 bg-white/60 cursor-not-allowed'
+                }`}
+                aria-label="Next item"
+              >
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
       )}
 
       {/* Swipeable Track */}
       <div
         ref={scrollRef}
-        className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-6 pt-2 px-1 focus:outline-none"
-        style={{ WebkitOverflowScrolling: 'touch' }}
+        className="flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-4 pt-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#183D32] rounded-2xl"
+        style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-x pan-y' }}
         tabIndex={0}
-        aria-label="Swipeable items carousel"
+        aria-label={title ? `${title} carousel` : 'Swipeable items carousel'}
       >
         {items.map((item, idx) => (
           <div
             key={item.id || idx}
-            className={`shrink-0 snap-start transition-transform ${cardWidthClass}`}
+            className={`shrink-0 snap-start ${cardWidthClass}`}
           >
             {renderItem ? renderItem(item, idx) : null}
           </div>
         ))}
       </div>
 
-      {/* Bottom Pagination Dots & Swipe Tip */}
-      <div className="flex items-center justify-between px-2 pt-1 text-xs text-stone-600">
-        <span className="text-[11px] sm:hidden text-stone-600 font-medium">
-          ← Swipe horizontally to explore →
-        </span>
+      {/* Bottom Pagination Dots & Subtle Swipe Tip */}
+      {items.length > 1 && (
+        <div className="flex items-center justify-between px-1 pt-1 text-xs text-stone-600">
+          <span className="text-xs sm:hidden text-stone-600 font-medium">
+            Swipe sideways to browse ({activeIndex + 1}/{items.length})
+          </span>
 
-        <div className="flex items-center gap-1.5 mx-auto sm:mx-0">
-          {items.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => scrollToIndex(i)}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                i === activeIndex
-                  ? 'w-6 bg-[#C99A35]'
-                  : 'w-2 bg-stone-300 hover:bg-stone-400'
-              }`}
-              aria-label={`Scroll to item ${i + 1}`}
-            />
-          ))}
+          <div className="flex items-center gap-1.5 ml-auto sm:ml-0">
+            {items.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => scrollToIndex(i)}
+                className={`h-2 rounded-full transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#183D32] ${
+                  i === activeIndex
+                    ? 'w-6 bg-[#D49B28]'
+                    : 'w-2 bg-stone-300 hover:bg-stone-400'
+                }`}
+                aria-label={`View item ${i + 1}`}
+              />
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

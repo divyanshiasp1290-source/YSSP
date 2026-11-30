@@ -124,11 +124,18 @@ h1, h2, h3, h4, .font-serif, .font-editorial, .font-heading {
 }
 
 .animate-inshorts-up {
-  animation: inshortsSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: inshortsSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-inshorts-down {
-  animation: inshortsSlideDown 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: inshortsSlideDown 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-inshorts-up,
+  .animate-inshorts-down {
+    animation: none;
+  }
 }
 
 /* Subtle Golden Shimmer for Hero Accents */
