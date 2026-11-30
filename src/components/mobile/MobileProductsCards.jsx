@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Compass, Droplets, Package, SlidersHorizontal } from 'lucide-react';
 import { HONEY_PRODUCTS } from '../../data/honeyData';
@@ -34,9 +34,13 @@ const CATEGORIES = [
   { id: 'bulk', label: 'Commercial Bulk' }
 ];
 
-export default function MobileProductsCards({ onReachEnd }) {
+export default function MobileProductsCards({ onReachEnd, isActivePage, gestureAxisRef, resetToken }) {
   const [activeCategory, setActiveCategory] = useState('all');
   const [jumpRequest, setJumpRequest] = useState(null);
+
+  useEffect(() => {
+    if (resetToken) setJumpRequest(null);
+  }, [resetToken]);
 
   const filteredProducts = useMemo(
     () =>
@@ -280,7 +284,10 @@ export default function MobileProductsCards({ onReachEnd }) {
       onReachEnd={onReachEnd}
       endActionLabel="View Footer & Contact"
       jumpRequest={jumpRequest}
-      fillHeight
+      isActivePage={isActivePage}
+      fillHeight={false}
+      gestureAxisRef={gestureAxisRef}
+      resetToken={resetToken}
     />
   );
 }

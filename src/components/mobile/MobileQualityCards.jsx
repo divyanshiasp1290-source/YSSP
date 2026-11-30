@@ -20,7 +20,7 @@ const QUALITY_CARDS = [
   { id: 'comparison', navLabel: 'Raw vs Commercial Honey' }
 ];
 
-export default function MobileQualityCards({ onOpenEnquiry, onReachEnd }) {
+export default function MobileQualityCards({ onOpenEnquiry, onReachEnd, isActivePage, gestureAxisRef, resetToken }) {
   const renderCard = (card) => {
     switch (card.id) {
       case 'hero':
@@ -236,7 +236,10 @@ export default function MobileQualityCards({ onOpenEnquiry, onReachEnd }) {
       renderCard={renderCard}
       onReachEnd={onReachEnd}
       endActionLabel="View Footer & Contact"
-      fillHeight
+      isActivePage={isActivePage}
+      fillHeight={false}
+      gestureAxisRef={gestureAxisRef}
+      resetToken={resetToken}
     />
   );
 }

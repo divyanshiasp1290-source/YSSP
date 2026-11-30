@@ -5,11 +5,10 @@ import { ChevronUp, ChevronDown } from 'lucide-react';
  * InshortsVerticalDeck
  * Full-screen Inshorts-inspired vertical swipe card deck for mobile viewports.
  * - Renders a single card at a time in the full stage area.
- * - Supports vertical touch/mouse drag transitions, keyboard navigation, and optional
- *   arrow/dot controls without blocking clicks or form interactions.
- * - Respects internal vertical scroll if a card (such as a form) overflows on small screens,
- *   transitioning to prev/next card once the scroll boundary is reached.
- * - Supports external programmatic jump requests via `jumpRequest` ({ index, key }).
+ * - Cooperates with a shared `gestureAxisRef` when embedded inside a horizontal pager so a
+ *   single gesture can never trigger both vertical card and horizontal page navigation.
+ * - Supports internal scroll boundaries on taller cards (such as enquiry forms).
+ * - Resets to card 0 whenever `resetToken` increments.
  */
 export default function InshortsVerticalDeck({
   cards = [],
@@ -19,7 +18,9 @@ export default function InshortsVerticalDeck({
   endActionLabel = 'Footer & Contact',
   jumpRequest = null,
   isActivePage = true,
-  fillHeight = true
+  fillHeight = true,
+  gestureAxisRef = null,
+  resetToken = 0
 }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [dragY, setDragY] = useState(0);
@@ -28,6 +29,7 @@ export default function InshortsVerticalDeck({
 
   const wrapperRef = useRef(null);
   const stageRef = useRef(null);
+  const localAxisRef = useRef(null);
   const isBusyRef = useRef(false);
   const transitionTimerRef = useRef(null);
   const rafRef = useRef(null);
@@ -38,7 +40,6 @@ export default function InshortsVerticalDeck({
     startX: 0,
     startY: 0,
     startTime: 0,
-    lockedAxis: null,
     lastDeltaY: 0,
     scrollableEl: null
   });
@@ -46,6 +47,16 @@ export default function InshortsVerticalDeck({
 
   const totalCards = cards.length;
   isBusyRef.current = Boolean(transition);
+
+  // Reset to first card when navigating into this page
+  useEffect(() => {
+    if (resetToken === 0) return;
+    if (transitionTimerRef.current) window.clearTimeout(transitionTimerRef.current);
+    if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+    setTransition(null);
+    setDragY(0);
+    setCurrentIndex(0);
+  }, [resetToken]);
 
   // Clamp currentIndex if filtered card list shrinks
   useEffect(() => {
@@ -125,7 +136,6 @@ export default function InshortsVerticalDeck({
     [totalCards, onCardChange]
   );
 
-  // Support programmatic jumps (e.g., clicking "Request Wholesale Pricing" -> Form card)
   useEffect(() => {
     if (!jumpRequest || typeof jumpRequest.index !== 'number') return;
     const target = Math.max(0, Math.min(totalCards - 1, jumpRequest.index));
@@ -199,16 +209,18 @@ export default function InshortsVerticalDeck({
     return null;
   };
 
-  // Native touch listeners for vertical card swipes (leaving horizontal swipes for parent pager)
+  // Native touch listeners with shared gestureAxisRef coordination
   useEffect(() => {
     const el = stageRef.current;
     if (!el || !isActivePage) return;
 
+    const axisRef = gestureAxisRef || localAxisRef;
+
     const onTouchStart = (e) => {
       lastTouchTimeRef.current = Date.now();
       if (isBusyRef.current || e.touches.length !== 1) return;
-      // Do not hijack direct touches on form controls
       if (e.target.closest('input, textarea, select')) return;
+      if (!gestureAxisRef) axisRef.current = null;
       const t = e.touches[0];
       gestureRef.current = {
         active: true,
@@ -216,7 +228,6 @@ export default function InshortsVerticalDeck({
         startX: t.clientX,
         startY: t.clientY,
         startTime: performance.now(),
-        lockedAxis: null,
         lastDeltaY: 0,
         scrollableEl: findScrollableAncestor(e.target, el)
       };
@@ -230,21 +241,22 @@ export default function InshortsVerticalDeck({
       const dx = t.clientX - gestureRef.current.startX;
       const dy = t.clientY - gestureRef.current.startY;
 
-      if (!gestureRef.current.lockedAxis) {
-        if (Math.abs(dx) < 9 && Math.abs(dy) < 9) return;
-        // Favor horizontal axis slightly when clearly horizontal so left/right page swipe wins cleanly
-        gestureRef.current.lockedAxis = Math.abs(dx) > Math.abs(dy) * 1.1 ? 'x' : 'y';
+      if (!axisRef.current) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        axisRef.current = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'x' : 'y';
       }
 
-      if (gestureRef.current.lockedAxis !== 'y') return;
+      if (axisRef.current !== 'y') {
+        gestureRef.current.lastDeltaY = 0;
+        setDragY(0);
+        return;
+      }
 
-      // If card has internal overflow scroll, let user scroll inside until boundary is reached
       const scroller = gestureRef.current.scrollableEl;
       if (scroller && scroller.scrollHeight > scroller.clientHeight + 4) {
         const atTop = scroller.scrollTop <= 2;
         const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2;
         if ((dy < 0 && !atBottom) || (dy > 0 && !atTop)) {
-          // Let native vertical scroll handle internal card scroll
           gestureRef.current.lastDeltaY = 0;
           setDragY(0);
           return;
@@ -276,15 +288,16 @@ export default function InshortsVerticalDeck({
 
     const onTouchEnd = () => {
       if (!gestureRef.current.active || gestureRef.current.source !== 'touch') return;
+      const lockedAxis = axisRef.current;
       const dy = gestureRef.current.lastDeltaY;
       const elapsed = performance.now() - gestureRef.current.startTime;
       gestureRef.current.active = false;
       gestureRef.current.source = null;
-      gestureRef.current.lockedAxis = null;
       gestureRef.current.lastDeltaY = 0;
       gestureRef.current.scrollableEl = null;
+      if (!gestureAxisRef) axisRef.current = null;
 
-      if (Math.abs(dy) < 10) {
+      if (lockedAxis !== 'y' || Math.abs(dy) < 10) {
         setDragY(0);
         return;
       }
@@ -294,9 +307,9 @@ export default function InshortsVerticalDeck({
     const onTouchCancel = () => {
       gestureRef.current.active = false;
       gestureRef.current.source = null;
-      gestureRef.current.lockedAxis = null;
       gestureRef.current.lastDeltaY = 0;
       gestureRef.current.scrollableEl = null;
+      if (!gestureAxisRef) axisRef.current = null;
       setDragY(0);
     };
 
@@ -311,17 +324,20 @@ export default function InshortsVerticalDeck({
       el.removeEventListener('touchend', onTouchEnd);
       el.removeEventListener('touchcancel', onTouchCancel);
     };
-  }, [currentIndex, totalCards, isActivePage, finishGesture]);
+  }, [currentIndex, totalCards, isActivePage, gestureAxisRef, finishGesture]);
 
-  // Mouse drag support for vertical card swipe (desktop / DevTools testing)
+  // Mouse drag support with shared gestureAxisRef coordination
   useEffect(() => {
     const el = stageRef.current;
     if (!el || !isActivePage) return;
+
+    const axisRef = gestureAxisRef || localAxisRef;
 
     const onMouseDown = (e) => {
       if (Date.now() - lastTouchTimeRef.current < 500) return;
       if (e.button !== 0 || isBusyRef.current) return;
       if (e.target.closest('a, button, input, select, textarea, label')) return;
+      if (!gestureAxisRef) axisRef.current = null;
 
       gestureRef.current = {
         active: true,
@@ -329,7 +345,6 @@ export default function InshortsVerticalDeck({
         startX: e.clientX,
         startY: e.clientY,
         startTime: performance.now(),
-        lockedAxis: null,
         lastDeltaY: 0,
         scrollableEl: findScrollableAncestor(e.target, el)
       };
@@ -340,11 +355,15 @@ export default function InshortsVerticalDeck({
       const dx = e.clientX - gestureRef.current.startX;
       const dy = e.clientY - gestureRef.current.startY;
 
-      if (!gestureRef.current.lockedAxis) {
-        if (Math.abs(dx) < 9 && Math.abs(dy) < 9) return;
-        gestureRef.current.lockedAxis = Math.abs(dx) > Math.abs(dy) * 1.1 ? 'x' : 'y';
+      if (!axisRef.current) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        axisRef.current = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'x' : 'y';
       }
-      if (gestureRef.current.lockedAxis !== 'y') return;
+      if (axisRef.current !== 'y') {
+        gestureRef.current.lastDeltaY = 0;
+        setDragY(0);
+        return;
+      }
 
       if (currentIndex === 0 && dy > 0) {
         const damped = Math.min(34, dy * 0.25);
@@ -364,15 +383,16 @@ export default function InshortsVerticalDeck({
 
     const onMouseUp = () => {
       if (!gestureRef.current.active || gestureRef.current.source !== 'mouse') return;
+      const lockedAxis = axisRef.current;
       const dy = gestureRef.current.lastDeltaY;
       const elapsed = performance.now() - gestureRef.current.startTime;
       gestureRef.current.active = false;
       gestureRef.current.source = null;
-      gestureRef.current.lockedAxis = null;
       gestureRef.current.lastDeltaY = 0;
       gestureRef.current.scrollableEl = null;
+      if (!gestureAxisRef) axisRef.current = null;
 
-      if (Math.abs(dy) < 10) {
+      if (lockedAxis !== 'y' || Math.abs(dy) < 10) {
         setDragY(0);
         return;
       }
@@ -388,7 +408,7 @@ export default function InshortsVerticalDeck({
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseup', onMouseUp);
     };
-  }, [currentIndex, totalCards, isActivePage, finishGesture]);
+  }, [currentIndex, totalCards, isActivePage, gestureAxisRef, finishGesture]);
 
   const handleKeyDown = (e) => {
     if (e.target.closest('input, textarea, select')) return;

@@ -10,7 +10,7 @@ const ABOUT_CARDS = [
   { id: 'commitments-2', navLabel: 'Commitments 03–04' }
 ];
 
-export default function MobileAboutCards({ onReachEnd }) {
+export default function MobileAboutCards({ onReachEnd, isActivePage, gestureAxisRef, resetToken }) {
   const renderCard = (card) => {
     switch (card.id) {
       case 'hero':
@@ -176,7 +176,10 @@ export default function MobileAboutCards({ onReachEnd }) {
       renderCard={renderCard}
       onReachEnd={onReachEnd}
       endActionLabel="View Footer & Contact"
-      fillHeight
+      isActivePage={isActivePage}
+      fillHeight={false}
+      gestureAxisRef={gestureAxisRef}
+      resetToken={resetToken}
     />
   );
 }

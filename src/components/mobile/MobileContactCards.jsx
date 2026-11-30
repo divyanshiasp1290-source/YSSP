@@ -20,7 +20,7 @@ const CONTACT_CARDS = [
   { id: 'faq', navLabel: 'Frequently Asked Questions' }
 ];
 
-export default function MobileContactCards({ onReachEnd }) {
+export default function MobileContactCards({ onReachEnd, isActivePage, gestureAxisRef, resetToken }) {
   const [formData, setFormData] = useState({
     fullName: '',
     companyName: '',
@@ -345,7 +345,10 @@ export default function MobileContactCards({ onReachEnd }) {
       renderCard={renderCard}
       onReachEnd={onReachEnd}
       endActionLabel="View Footer & Contact"
-      fillHeight
+      isActivePage={isActivePage}
+      fillHeight={false}
+      gestureAxisRef={gestureAxisRef}
+      resetToken={resetToken}
     />
   );
 }

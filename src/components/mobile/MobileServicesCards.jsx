@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -32,8 +32,12 @@ const SERVICES_CARDS = [
   { id: 'faq', navLabel: 'Trade Ordering FAQ' }
 ];
 
-export default function MobileServicesCards({ onReachEnd }) {
+export default function MobileServicesCards({ onReachEnd, isActivePage, gestureAxisRef, resetToken }) {
   const [jumpRequest, setJumpRequest] = useState(null);
+
+  useEffect(() => {
+    if (resetToken) setJumpRequest(null);
+  }, [resetToken]);
   const [formData, setFormData] = useState({
     fullName: '',
     companyName: '',
@@ -645,7 +649,10 @@ export default function MobileServicesCards({ onReachEnd }) {
       onReachEnd={onReachEnd}
       endActionLabel="View Footer & Contact"
       jumpRequest={jumpRequest}
-      fillHeight
+      isActivePage={isActivePage}
+      fillHeight={false}
+      gestureAxisRef={gestureAxisRef}
+      resetToken={resetToken}
     />
   );
 }

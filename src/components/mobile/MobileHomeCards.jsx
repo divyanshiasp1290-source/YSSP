@@ -23,7 +23,7 @@ const HOME_CARDS = [
   { id: 'wholesale', navLabel: 'Wholesale & Trade' }
 ];
 
-export default function MobileHomeCards({ onOpenEnquiry, onReachEnd }) {
+export default function MobileHomeCards({ onOpenEnquiry, onReachEnd, isActivePage, gestureAxisRef, resetToken }) {
   const renderCard = (card) => {
     switch (card.id) {
       case 'hero':
@@ -500,7 +500,10 @@ export default function MobileHomeCards({ onOpenEnquiry, onReachEnd }) {
       renderCard={renderCard}
       onReachEnd={onReachEnd}
       endActionLabel="View Footer & Contact"
-      fillHeight
+      isActivePage={isActivePage}
+      fillHeight={false}
+      gestureAxisRef={gestureAxisRef}
+      resetToken={resetToken}
     />
   );
 }
