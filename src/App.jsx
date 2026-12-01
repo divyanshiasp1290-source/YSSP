@@ -1,14 +1,10 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import EnquiryModal from './components/EnquiryModal';
 import MobileInshortsShell from './components/MobileInshortsShell';
 import useIsMobile from './hooks/useIsMobile';
-
-const DevWordPressBlockReference = import.meta.env.DEV
-  ? lazy(() => import('./components/WordPressBlockReference'))
-  : null;
 
 // Pages
 import Home from './pages/Home';
@@ -106,13 +102,6 @@ export default function App() {
         initialProduct={enquiryProduct}
         defaultType={enquiryType}
       />
-
-      {/* Internal WordPress Kadence / Gutenberg Block Architecture Blueprint (development builds only) */}
-      {import.meta.env.DEV && DevWordPressBlockReference && (
-        <Suspense fallback={null}>
-          <DevWordPressBlockReference />
-        </Suspense>
-      )}
     </Router>
   );
 }

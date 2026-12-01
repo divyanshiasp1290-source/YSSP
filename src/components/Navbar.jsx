@@ -36,31 +36,32 @@ export default function Navbar({ onOpenEnquiry }) {
 
   return (
     <>
-      {/* Top Professional Announcement Strip */}
-      <div className="bg-[#102B23] text-[#E3EADF] text-xs py-2 px-4 border-b border-[#1F4C3F]/40">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 sm:gap-4">
-          <span className="tracking-wide text-stone-200">
-            100% Pure Australian Raw Honey • Unheated &amp; Single-Origin
-          </span>
-          <div className="hidden md:flex items-center gap-5 text-[#E3EADF]/90 text-xs">
-            <a href="mailto:wholesale@ysspartners.com" className="flex items-center gap-1.5 hover:text-[#D49B28] transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D49B28]">
-              <Mail className="w-3.5 h-3.5 text-[#D49B28]" aria-hidden="true" />
-              <span>wholesale@ysspartners.com</span>
-            </a>
-            <span className="text-[#D49B28]/60" aria-hidden="true">•</span>
-            <span>Sydney, Australia</span>
+      <div className="sticky top-0 z-40">
+        {/* Top Professional Announcement Strip (hidden on mobile, frozen with header on desktop) */}
+        <div className="hidden md:block bg-[#102B23] text-[#E3EADF] text-xs py-2 px-4 border-b border-[#1F4C3F]/40">
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 sm:gap-4">
+            <span className="tracking-wide text-stone-200">
+              100% Pure Australian Raw Honey • Unheated &amp; Single-Origin
+            </span>
+            <div className="hidden md:flex items-center gap-5 text-[#E3EADF]/90 text-xs">
+              <a href="mailto:wholesale@ysspartners.com" className="flex items-center gap-1.5 hover:text-[#D49B28] transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D49B28]">
+                <Mail className="w-3.5 h-3.5 text-[#D49B28]" aria-hidden="true" />
+                <span>wholesale@ysspartners.com</span>
+              </a>
+              <span className="text-[#D49B28]/60" aria-hidden="true">•</span>
+              <span>Sydney, Australia</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Main Header */}
-      <header
-        className={`sticky top-0 z-40 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-[#183D32]/95 backdrop-blur-md shadow-md py-3 border-b border-[#225344]'
-            : 'bg-[#183D32] py-4 border-b border-[#225344]/40'
-        }`}
-      >
+        {/* Main Header */}
+        <header
+          className={`transition-all duration-300 ${
+            isScrolled
+              ? 'bg-[#183D32]/95 backdrop-blur-md shadow-md py-3 border-b border-[#225344]'
+              : 'bg-[#183D32] py-4 border-b border-[#225344]/40'
+          }`}
+        >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Brand Logo & Title */}
           <Link
@@ -137,7 +138,8 @@ export default function Navbar({ onOpenEnquiry }) {
             </button>
           </div>
         </div>
-      </header>
+        </header>
+      </div>
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (

@@ -108,10 +108,13 @@ export default function MobileContactCards({ onReachEnd, isActivePage, gestureAx
 
                 <div className="p-3 rounded-2xl bg-white border border-stone-200/80 flex items-start gap-3">
                   <Phone className="w-4 h-4 text-[#8E620F] shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0">
                     <h2 className="text-sm font-bold text-[#183D32]">Phone &amp; Hours</h2>
-                    <p className="text-xs text-stone-600">
-                      <strong className="text-[#183D32]">{BRAND_INFO.phones.primary}</strong> • {BRAND_INFO.hours}
+                    <p className="text-xs text-stone-600 leading-relaxed">
+                      <a href={`tel:${BRAND_INFO.phones.primary.replace(/[^\d+]/g, '')}`} className="font-bold text-[#183D32] hover:text-[#8E620F]">
+                        {BRAND_INFO.phones.primary}
+                      </a>{' '}
+                      • {BRAND_INFO.hours}
                     </p>
                   </div>
                 </div>
@@ -135,7 +138,7 @@ export default function MobileContactCards({ onReachEnd, isActivePage, gestureAx
 
       case 'form':
         return (
-          <article className="h-full w-full flex flex-col bg-[#FAF7F2] px-5 py-4 overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
+          <article className="h-full w-full flex flex-col bg-[#FAF7F2] px-4 sm:px-5 py-4 overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
             <div className="mb-3">
               <h2 className="text-xl font-extrabold text-[#183D32]">Send a Message</h2>
               <p className="text-xs text-stone-600">Prepare your enquiry details below.</p>
@@ -147,7 +150,7 @@ export default function MobileContactCards({ onReachEnd, isActivePage, gestureAx
                 <h3 className="text-lg font-bold text-[#183D32]">
                   Enquiry Summary Recorded, {formData.fullName}
                 </h3>
-                <p className="text-xs text-stone-700">
+                <p className="text-xs text-stone-700 leading-relaxed">
                   Local Reference: <strong>#{ticketId}</strong>. Email{' '}
                   <a href={`mailto:${BRAND_INFO.emails.wholesale}?subject=${encodeURIComponent(`Contact Enquiry #${ticketId}`)}`} className="font-bold text-[#183D32] underline">
                     {BRAND_INFO.emails.wholesale}
@@ -159,99 +162,122 @@ export default function MobileContactCards({ onReachEnd, isActivePage, gestureAx
                     setIsSubmitted(false);
                     setErrorSummary('');
                   }}
-                  className="px-5 py-2 rounded-full bg-[#183D32] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+                  className="px-5 py-2.5 rounded-full bg-[#183D32] text-white text-xs font-bold uppercase tracking-wider cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#183D32]"
                 >
                   Prepare Another Message
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-3 pb-4" noValidate>
+                <div aria-live="polite" className="sr-only">
+                  {errorSummary}
+                </div>
+
                 {errorSummary && (
-                  <div role="alert" className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0" />
+                  <div role="alert" className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>{errorSummary}</span>
                   </div>
                 )}
 
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div>
-                    <label htmlFor="mct-fullName" className="block text-xs font-bold uppercase text-[#183D32] mb-1">
-                      Full Name <span className="text-red-600">*</span>
-                    </label>
-                    <input
-                      id="mct-fullName"
-                      type="text"
-                      required
-                      value={formData.fullName}
-                      onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                      placeholder="Maya Sharma"
-                      className={`w-full px-3 py-2.5 rounded-xl bg-white border text-sm ${
-                        errors.fullName ? 'border-red-500' : 'border-stone-300'
-                      }`}
-                    />
-                    {errors.fullName && <p className="text-xs text-red-700 mt-1">{errors.fullName}</p>}
-                  </div>
-                  <div>
-                    <label htmlFor="mct-company" className="block text-xs font-bold uppercase text-[#183D32] mb-1">
-                      Company
-                    </label>
-                    <input
-                      id="mct-company"
-                      type="text"
-                      value={formData.companyName}
-                      onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-                      placeholder="Optional"
-                      className="w-full px-3 py-2.5 rounded-xl bg-white border border-stone-300 text-sm"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div>
-                    <label htmlFor="mct-email" className="block text-xs font-bold uppercase text-[#183D32] mb-1">
-                      Email <span className="text-red-600">*</span>
-                    </label>
-                    <input
-                      id="mct-email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="maya@example.com"
-                      className={`w-full px-3 py-2.5 rounded-xl bg-white border text-sm ${
-                        errors.email ? 'border-red-500' : 'border-stone-300'
-                      }`}
-                    />
-                    {errors.email && <p className="text-xs text-red-700 mt-1">{errors.email}</p>}
-                  </div>
-                  <div>
-                    <label htmlFor="mct-phone" className="block text-xs font-bold uppercase text-[#183D32] mb-1">
-                      Phone <span className="text-red-600">*</span>
-                    </label>
-                    <input
-                      id="mct-phone"
-                      type="tel"
-                      required
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="+61 412..."
-                      className={`w-full px-3 py-2.5 rounded-xl bg-white border text-sm ${
-                        errors.phone ? 'border-red-500' : 'border-stone-300'
-                      }`}
-                    />
-                    {errors.phone && <p className="text-xs text-red-700 mt-1">{errors.phone}</p>}
-                  </div>
+                <div>
+                  <label htmlFor="mct-fullName" className="block text-xs font-bold uppercase tracking-wider text-[#183D32] mb-1">
+                    Full Name <span className="text-red-600">*</span>
+                  </label>
+                  <input
+                    id="mct-fullName"
+                    type="text"
+                    required
+                    aria-invalid={Boolean(errors.fullName)}
+                    aria-describedby={errors.fullName ? 'mct-fullName-err' : undefined}
+                    value={formData.fullName}
+                    onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                    placeholder="e.g. Maya Sharma"
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-base sm:text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-[#183D32] ${
+                      errors.fullName ? 'border-red-500' : 'border-stone-300'
+                    }`}
+                  />
+                  {errors.fullName && (
+                    <p id="mct-fullName-err" role="alert" className="text-xs text-red-700 mt-1 flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{errors.fullName}</span>
+                    </p>
+                  )}
                 </div>
 
                 <div>
-                  <label htmlFor="mct-type" className="block text-xs font-bold uppercase text-[#183D32] mb-1">
+                  <label htmlFor="mct-company" className="block text-xs font-bold uppercase tracking-wider text-[#183D32] mb-1">
+                    Company <span className="text-stone-500 font-normal normal-case">(Optional)</span>
+                  </label>
+                  <input
+                    id="mct-company"
+                    type="text"
+                    value={formData.companyName}
+                    onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
+                    placeholder="Business or trading name"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-base sm:text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-[#183D32]"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="mct-email" className="block text-xs font-bold uppercase tracking-wider text-[#183D32] mb-1">
+                    Email <span className="text-red-600">*</span>
+                  </label>
+                  <input
+                    id="mct-email"
+                    type="email"
+                    required
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'mct-email-err' : undefined}
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    placeholder="maya@example.com"
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-base sm:text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-[#183D32] ${
+                      errors.email ? 'border-red-500' : 'border-stone-300'
+                    }`}
+                  />
+                  {errors.email && (
+                    <p id="mct-email-err" role="alert" className="text-xs text-red-700 mt-1 flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{errors.email}</span>
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="mct-phone" className="block text-xs font-bold uppercase tracking-wider text-[#183D32] mb-1">
+                    Phone <span className="text-red-600">*</span>
+                  </label>
+                  <input
+                    id="mct-phone"
+                    type="tel"
+                    required
+                    aria-invalid={Boolean(errors.phone)}
+                    aria-describedby={errors.phone ? 'mct-phone-err' : undefined}
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    placeholder="+61 412 000 000"
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-base sm:text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-[#183D32] ${
+                      errors.phone ? 'border-red-500' : 'border-stone-300'
+                    }`}
+                  />
+                  {errors.phone && (
+                    <p id="mct-phone-err" role="alert" className="text-xs text-red-700 mt-1 flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{errors.phone}</span>
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="mct-type" className="block text-xs font-bold uppercase tracking-wider text-[#183D32] mb-1">
                     Enquiry Type
                   </label>
                   <select
                     id="mct-type"
                     value={formData.enquiryType}
                     onChange={(e) => setFormData({ ...formData, enquiryType: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl bg-white border border-stone-300 text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-base sm:text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-[#183D32]"
                   >
                     <option value="General Enquiry">General Enquiry</option>
                     <option value="Wholesale Enquiry">Wholesale Enquiry</option>
@@ -261,26 +287,33 @@ export default function MobileContactCards({ onReachEnd, isActivePage, gestureAx
                 </div>
 
                 <div>
-                  <label htmlFor="mct-message" className="block text-xs font-bold uppercase text-[#183D32] mb-1">
+                  <label htmlFor="mct-message" className="block text-xs font-bold uppercase tracking-wider text-[#183D32] mb-1">
                     Message <span className="text-red-600">*</span>
                   </label>
                   <textarea
                     id="mct-message"
                     rows={3}
                     required
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? 'mct-message-err' : undefined}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Please share your enquiry or sample requirements..."
-                    className={`w-full px-3 py-2 rounded-xl bg-white border text-sm ${
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-base sm:text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-[#183D32] ${
                       errors.message ? 'border-red-500' : 'border-stone-300'
                     }`}
                   />
-                  {errors.message && <p className="text-xs text-red-700 mt-1">{errors.message}</p>}
+                  {errors.message && (
+                    <p id="mct-message-err" role="alert" className="text-xs text-red-700 mt-1 flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{errors.message}</span>
+                    </p>
+                  )}
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3 px-6 rounded-full bg-[#183D32] hover:bg-[#102B23] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full min-h-[44px] py-3 px-6 rounded-full bg-[#183D32] hover:bg-[#102B23] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#183D32]"
                 >
                   <span>Send Message</span>
                   <Send className="w-3.5 h-3.5 text-[#D49B28]" aria-hidden="true" />

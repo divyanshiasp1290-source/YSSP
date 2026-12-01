@@ -35,7 +35,7 @@ export default function ProductDetail({ onOpenEnquiry }) {
     <div className="bg-[#FAF7F2] text-[#292D28] min-h-screen py-8 sm:py-12">
       {/* Breadcrumb Navigation */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
-        <nav className="flex items-center gap-2 text-xs text-stone-600" aria-label="Breadcrumb">
+        <nav className="flex flex-wrap items-center gap-2 text-xs text-stone-600" aria-label="Breadcrumb">
           <Link to="/" className="hover:text-[#183D32] transition-colors focus-visible:outline-2 focus-visible:outline-[#183D32]">Home</Link>
           <ChevronRight className="w-3.5 h-3.5 text-stone-500" aria-hidden="true" />
           <Link to="/products" className="hover:text-[#183D32] transition-colors focus-visible:outline-2 focus-visible:outline-[#183D32]">Our Honey</Link>
@@ -177,33 +177,33 @@ export default function ProductDetail({ onOpenEnquiry }) {
                 Origin &amp; Varietal Profile
               </h2>
               <div className="rounded-2xl border border-stone-200/80 overflow-hidden bg-[#FAF7F2] divide-y divide-stone-200/70 text-sm">
-                <div className="grid grid-cols-3 p-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-0.5 sm:gap-2 p-3.5">
                   <span className="font-bold text-[#183D32]">Harvest Origin</span>
-                  <span className="col-span-2 text-stone-700">{product.origin}</span>
+                  <span className="sm:col-span-2 text-stone-700">{product.origin}</span>
                 </div>
-                <div className="grid grid-cols-3 p-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-0.5 sm:gap-2 p-3.5">
                   <span className="font-bold text-[#183D32]">Floral Source</span>
-                  <span className="col-span-2 text-stone-700">{product.floralSource}</span>
+                  <span className="sm:col-span-2 text-stone-700">{product.floralSource}</span>
                 </div>
-                <div className="grid grid-cols-3 p-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-0.5 sm:gap-2 p-3.5">
                   <span className="font-bold text-[#183D32]">Colour Profile</span>
-                  <span className="col-span-2 text-stone-700">{product.color}</span>
+                  <span className="sm:col-span-2 text-stone-700">{product.color}</span>
                 </div>
-                <div className="grid grid-cols-3 p-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-0.5 sm:gap-2 p-3.5">
                   <span className="font-bold text-[#183D32]">Pack Formats</span>
-                  <span className="col-span-2 text-stone-700">{product.packSizes.join(' • ')}</span>
+                  <span className="sm:col-span-2 text-stone-700">{product.packSizes.join(' • ')}</span>
                 </div>
-                <div className="grid grid-cols-3 p-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-0.5 sm:gap-2 p-3.5">
                   <span className="font-bold text-[#183D32]">Extraction</span>
-                  <span className="col-span-2 text-stone-700">Cold gravity settled below 40°C (Unpasteurised)</span>
+                  <span className="sm:col-span-2 text-stone-700">Cold gravity settled below 40°C (Unpasteurised)</span>
                 </div>
-                <div className="grid grid-cols-3 p-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-0.5 sm:gap-2 p-3.5">
                   <span className="font-bold text-[#183D32]">Food Standard</span>
-                  <span className="col-span-2 text-stone-700">Prepared in alignment with FSANZ Standard 2.8.2 pure honey guidelines (formal records subject to company confirmation)</span>
+                  <span className="sm:col-span-2 text-stone-700">Prepared in alignment with FSANZ Standard 2.8.2 pure honey guidelines (formal records subject to company confirmation)</span>
                 </div>
-                <div className="grid grid-cols-3 p-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-0.5 sm:gap-2 p-3.5">
                   <span className="font-bold text-[#183D32]">Commercial Supply</span>
-                  <span className="col-span-2 text-stone-700">
+                  <span className="sm:col-span-2 text-stone-700">
                     <Link to="/services" className="text-[#183D32] font-semibold underline hover:text-[#8E620F] focus-visible:outline-2 focus-visible:outline-[#183D32]">
                       View Bulk Pails, Drums &amp; Packaging Matrix →
                     </Link>

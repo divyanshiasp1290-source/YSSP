@@ -170,7 +170,7 @@ export default function EnquiryModal({ isOpen, onClose, initialProduct = '', def
         aria-labelledby="enquiry-modal-title"
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="relative flex flex-col w-full max-w-xl max-h-[90vh] overflow-hidden rounded-2xl bg-[#F8F5EC] text-left shadow-2xl border border-[#C99A35]/30 focus-visible:outline-2 focus-visible:outline-[#D49B28]"
+        className="relative flex flex-col w-full max-w-xl max-h-[90dvh] overflow-hidden rounded-2xl bg-[#F8F5EC] text-left shadow-2xl border border-[#C99A35]/30 focus-visible:outline-2 focus-visible:outline-[#D49B28]"
       >
         {/* Header (always visible) */}
         <div className="shrink-0 bg-[#183D32] px-5 sm:px-6 py-4 text-white flex items-center justify-between border-b border-[#295F50]">

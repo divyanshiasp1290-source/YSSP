@@ -30,22 +30,22 @@ export default function MobileAboutCards({ onReachEnd, isActivePage, gestureAxis
               </div>
             </div>
 
-            <div className="flex-1 min-h-0 px-5 py-5 flex flex-col justify-between overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
-              <div className="space-y-3">
-                <h1 className="text-3xl font-extrabold text-[#183D32] tracking-tight leading-tight">
+            <div className="flex-1 min-h-0 px-4 sm:px-5 py-4 flex flex-col justify-between overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
+              <div className="space-y-2.5">
+                <h1 className="text-2xl font-extrabold text-[#183D32] tracking-tight leading-tight">
                   About Our Apiaries
                 </h1>
-                <p className="text-base text-stone-700 leading-relaxed font-normal">
+                <p className="text-sm text-stone-700 leading-relaxed font-normal">
                   Honouring pure Australian forest terroir through ethical beekeeping, cold extraction below 40°C, and complete glass jar transparency.
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 pt-2">
-                <div className="p-3.5 bg-white rounded-2xl border border-stone-200 flex items-center gap-2 text-xs font-semibold text-[#183D32]">
+              <div className="grid grid-cols-2 gap-2.5 pt-2">
+                <div className="p-3 bg-white rounded-2xl border border-stone-200 flex items-center gap-2 text-xs font-semibold text-[#183D32]">
                   <CheckCircle className="w-4 h-4 text-[#8E620F] shrink-0" aria-hidden="true" />
                   <span>100% Australian Harvest</span>
                 </div>
-                <div className="p-3.5 bg-white rounded-2xl border border-stone-200 flex items-center gap-2 text-xs font-semibold text-[#183D32]">
+                <div className="p-3 bg-white rounded-2xl border border-stone-200 flex items-center gap-2 text-xs font-semibold text-[#183D32]">
                   <CheckCircle className="w-4 h-4 text-[#8E620F] shrink-0" aria-hidden="true" />
                   <span>Cold Strained &amp; Raw</span>
                 </div>

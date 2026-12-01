@@ -34,7 +34,7 @@ const CATEGORIES = [
   { id: 'bulk', label: 'Commercial Bulk' }
 ];
 
-export default function MobileProductsCards({ onReachEnd, isActivePage, gestureAxisRef, resetToken }) {
+export default function MobileProductsCards({ onOpenEnquiry, onReachEnd, isActivePage, gestureAxisRef, resetToken }) {
   const [activeCategory, setActiveCategory] = useState('all');
   const [jumpRequest, setJumpRequest] = useState(null);
 
@@ -92,7 +92,7 @@ export default function MobileProductsCards({ onReachEnd, isActivePage, gestureA
             </div>
           </div>
 
-          <div className="flex-1 min-h-0 px-5 py-4 flex flex-col justify-between overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
+          <div className="flex-1 min-h-0 px-4 sm:px-5 py-4 flex flex-col justify-between overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
             <div className="space-y-2.5">
               <h1 className="text-2xl font-extrabold text-[#183D32] tracking-tight leading-tight">
                 Our Pure Honey Range
@@ -106,7 +106,7 @@ export default function MobileProductsCards({ onReachEnd, isActivePage, gestureA
                   <SlidersHorizontal className="w-4 h-4 text-[#8E620F]" aria-hidden="true" />
                   <span>Filter Varieties ({filteredProducts.length}):</span>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5">
                   {CATEGORIES.map((cat) => {
                     const count =
                       cat.id === 'all'
@@ -117,9 +117,9 @@ export default function MobileProductsCards({ onReachEnd, isActivePage, gestureA
                         key={cat.id}
                         type="button"
                         onClick={() => handleSelectCategory(cat.id)}
-                        className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                           activeCategory === cat.id
-                            ? 'bg-[#183D32] text-white'
+                            ? 'bg-[#183D32] text-white shadow-2xs'
                             : 'bg-white text-stone-700 border border-stone-300 hover:bg-stone-100'
                         }`}
                       >
@@ -134,7 +134,7 @@ export default function MobileProductsCards({ onReachEnd, isActivePage, gestureA
             <button
               type="button"
               onClick={() => setJumpRequest({ index: 1, key: Date.now() })}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-[#183D32] text-white text-xs font-bold tracking-wide cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-full bg-[#183D32] hover:bg-[#102B23] text-white text-xs font-bold tracking-wide cursor-pointer transition-colors"
             >
               <span>Browse Honey Cards</span>
               <ArrowRight className="w-4 h-4 text-[#D49B28]" aria-hidden="true" />
@@ -148,37 +148,55 @@ export default function MobileProductsCards({ onReachEnd, isActivePage, gestureA
       const product = card.product;
       return (
         <article className="h-full w-full flex flex-col bg-[#FAF7F2]">
-          <div className="relative h-[34%] min-h-[150px] w-full shrink-0 overflow-hidden bg-white">
+          <div className="relative h-[34%] min-h-[148px] max-h-[220px] w-full shrink-0 overflow-hidden bg-[#F4EEDF]">
             <img
               src={product.image}
               alt={product.name}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-center"
             />
-            <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold uppercase bg-white/95 text-[#183D32] border border-stone-200 shadow-xs">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/15 pointer-events-none" />
+            <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-white/95 text-[#183D32] border border-stone-200/90 shadow-xs">
               {product.categoryLabel}
             </span>
           </div>
 
-          <div className="flex-1 min-h-0 px-5 py-4 flex flex-col justify-between overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
+          <div className="flex-1 min-h-0 px-4 sm:px-5 py-3.5 flex flex-col justify-between overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
             <div className="space-y-2">
-              <h2 className="text-2xl font-extrabold text-[#183D32] tracking-tight leading-tight">
-                {product.name}
-              </h2>
-              <p className="text-sm font-semibold text-[#8E620F]">{product.subtitle}</p>
-              <p className="text-sm text-stone-700 leading-relaxed">{product.description}</p>
-              <div className="p-3 rounded-2xl bg-white border border-stone-200/90 text-xs text-stone-700 space-y-1">
-                <p><strong className="text-[#183D32]">Origin:</strong> {product.origin}</p>
-                <p><strong className="text-[#183D32]">Formats:</strong> {product.packSizes.join(' • ')}</p>
+              <div>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#183D32] tracking-tight leading-tight">
+                  {product.name}
+                </h2>
+                <p className="text-xs sm:text-sm font-semibold text-[#8E620F] mt-0.5">{product.subtitle}</p>
+              </div>
+              <p className="text-sm text-stone-700 leading-relaxed line-clamp-3">{product.description}</p>
+              <div className="p-3 rounded-2xl bg-white border border-stone-200/90 text-xs text-stone-700 divide-y divide-stone-100">
+                <div className="pb-1.5 flex items-baseline gap-2">
+                  <span className="font-bold text-[#183D32] shrink-0">Origin:</span>
+                  <span className="truncate">{product.origin}</span>
+                </div>
+                <div className="pt-1.5">
+                  <span className="font-bold text-[#183D32]">Formats: </span>
+                  <span>{product.packSizes.join(' • ')}</span>
+                </div>
               </div>
             </div>
 
-            <Link
-              to={`/products/${product.id}`}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-[#183D32] text-white hover:bg-[#102B23] text-xs font-bold tracking-wide transition-colors"
-            >
-              <span>View Product Details</span>
-              <ArrowRight className="w-4 h-4 text-[#D49B28]" aria-hidden="true" />
-            </Link>
+            <div className="grid grid-cols-2 gap-2.5 pt-2.5">
+              <Link
+                to={`/products/${product.id}`}
+                className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full bg-[#183D32] text-white hover:bg-[#102B23] text-xs font-bold tracking-wide transition-colors"
+              >
+                <span>View Details</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#D49B28]" aria-hidden="true" />
+              </Link>
+              <button
+                type="button"
+                onClick={() => onOpenEnquiry && onOpenEnquiry(`${product.name} (${product.packSizes[0]})`)}
+                className="inline-flex items-center justify-center py-2.5 px-3 rounded-full bg-[#D49B28] hover:bg-[#E5A83B] text-[#102B23] text-xs font-bold tracking-wide transition-colors cursor-pointer"
+              >
+                Enquire
+              </button>
+            </div>
           </div>
         </article>
       );

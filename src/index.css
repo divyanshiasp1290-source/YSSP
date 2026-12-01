@@ -37,18 +37,6 @@
   --color-charcoal-500: #7E857C;
 }
 
-/* CSS Variables for Gutenberg / Kadence WordPress Compatibility */
-:root {
-  --wp-theme-forest: #183D32;
-  --wp-theme-honey: #C99A35;
-  --wp-theme-ivory: #F8F5EC;
-  --wp-theme-sage: #E3EADF;
-  --wp-theme-charcoal: #292D28;
-  --wp-theme-white: #FFFFFF;
-  --wp-font-heading: 'Inter', Arial, sans-serif;
-  --wp-font-body: 'Inter', Arial, sans-serif;
-}
-
 html {
   font-family: var(--font-sans);
   background-color: #F8F5EC;
@@ -63,7 +51,7 @@ html {
 body {
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   position: relative;
   font-family: var(--font-sans);

@@ -40,12 +40,12 @@ export default function MobileQualityCards({ onOpenEnquiry, onReachEnd, isActive
               </div>
             </div>
 
-            <div className="flex-1 min-h-0 px-5 py-5 flex flex-col justify-between overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
-              <div className="space-y-3">
-                <h1 className="text-3xl font-extrabold text-[#183D32] tracking-tight leading-tight">
+            <div className="flex-1 min-h-0 px-4 sm:px-5 py-4 flex flex-col justify-between overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
+              <div className="space-y-2.5">
+                <h1 className="text-2xl font-extrabold text-[#183D32] tracking-tight leading-tight">
                   Quality &amp; Sourcing
                 </h1>
-                <p className="text-base text-stone-700 leading-relaxed">
+                <p className="text-sm text-stone-700 leading-relaxed">
                   Pure, unpasteurised honey harvested ethically from untouched Australian eucalyptus forests and wildflower meadows.
                 </p>
               </div>
@@ -56,7 +56,7 @@ export default function MobileQualityCards({ onOpenEnquiry, onReachEnd, isActive
                   onOpenEnquiry &&
                   onOpenEnquiry('Batch Certificate of Analysis (COA) & Spec Pack', 'Wholesale Enquiry')
                 }
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-[#183D32] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-[#183D32] hover:bg-[#102B23] text-white text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors"
               >
                 <FileCheck2 className="w-4 h-4 text-[#D49B28]" aria-hidden="true" />
                 <span>Request Batch COA &amp; Specs</span>
@@ -67,38 +67,43 @@ export default function MobileQualityCards({ onOpenEnquiry, onReachEnd, isActive
 
       case 'pillars':
         return (
-          <article className="h-full w-full flex flex-col bg-[#FAF7F2] px-5 py-4 overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
+          <article className="h-full w-full flex flex-col bg-[#FAF7F2] px-4 sm:px-5 py-4 overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
             <div className="space-y-2.5">
-              <h2 className="text-xl font-extrabold text-[#183D32]">
-                Three Pillars of Purity
-              </h2>
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest text-[#8E620F] block">
+                  Purity Standards
+                </span>
+                <h2 className="text-xl font-extrabold text-[#183D32]">
+                  Three Pillars of Purity
+                </h2>
+              </div>
 
               <div className="bg-white p-3.5 rounded-2xl border border-stone-200/90 space-y-1">
                 <div className="flex items-center gap-2 text-[#183D32]">
-                  <Leaf className="w-4 h-4 text-[#8E620F]" aria-hidden="true" />
-                  <h3 className="text-base font-bold">1. Pristine Native Flora</h3>
+                  <Leaf className="w-4 h-4 text-[#8E620F] shrink-0" aria-hidden="true" />
+                  <h3 className="text-sm sm:text-base font-bold">1. Pristine Native Flora</h3>
                 </div>
-                <p className="text-xs text-stone-700 leading-relaxed">
+                <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
                   Our beekeeping partners harvest in remote Australian eucalyptus reserves, away from urban industrial corridors.
                 </p>
               </div>
 
               <div className="bg-white p-3.5 rounded-2xl border border-stone-200/90 space-y-1">
                 <div className="flex items-center gap-2 text-[#183D32]">
-                  <Droplets className="w-4 h-4 text-[#8E620F]" aria-hidden="true" />
-                  <h3 className="text-base font-bold">2. Cold Gravity Settled</h3>
+                  <Droplets className="w-4 h-4 text-[#8E620F] shrink-0" aria-hidden="true" />
+                  <h3 className="text-sm sm:text-base font-bold">2. Cold Gravity Settled</h3>
                 </div>
-                <p className="text-xs text-stone-700 leading-relaxed">
+                <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
                   Extracted under 40°C (matching natural hive warmth). Never flash-heated, never ultra-filtered—keeping natural pollen and enzyme character intact.
                 </p>
               </div>
 
               <div className="bg-white p-3.5 rounded-2xl border border-stone-200/90 space-y-1">
                 <div className="flex items-center gap-2 text-[#183D32]">
-                  <ShieldCheck className="w-4 h-4 text-[#8E620F]" aria-hidden="true" />
-                  <h3 className="text-base font-bold">3. Zero Added Syrups</h3>
+                  <ShieldCheck className="w-4 h-4 text-[#8E620F] shrink-0" aria-hidden="true" />
+                  <h3 className="text-sm sm:text-base font-bold">3. Zero Added Syrups</h3>
                 </div>
-                <p className="text-xs text-stone-700 leading-relaxed">
+                <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
                   Pure floral honey prepared without corn syrup, rice syrup, invert sugar, or artificial flavourings. Batch analytical documentation available on request.
                 </p>
               </div>
@@ -194,7 +199,7 @@ export default function MobileQualityCards({ onOpenEnquiry, onReachEnd, isActive
 
       case 'comparison':
         return (
-          <article className="h-full w-full flex flex-col bg-[#FAF7F2] px-5 py-4 overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
+          <article className="h-full w-full flex flex-col bg-[#FAF7F2] px-4 sm:px-5 py-4 overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
             <div className="space-y-2.5">
               <div>
                 <span className="text-xs font-bold uppercase tracking-widest text-[#8E620F] block">
@@ -211,11 +216,11 @@ export default function MobileQualityCards({ onOpenEnquiry, onReachEnd, isActive
                     <div className="text-xs font-bold uppercase tracking-wider text-[#183D32]">
                       {row.feature}
                     </div>
-                    <div className="flex items-start gap-2 text-xs text-emerald-800 font-medium">
-                      <CheckCircle className="w-4 h-4 text-[#8E620F] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div className="flex items-start gap-2 text-xs text-[#183D32] font-medium bg-[#EEF3EB] rounded-xl px-2.5 py-1.5">
+                      <CheckCircle className="w-3.5 h-3.5 text-[#8E620F] shrink-0 mt-0.5" aria-hidden="true" />
                       <span><strong>YSSP Raw:</strong> {row.raw}</span>
                     </div>
-                    <div className="text-xs text-stone-600 pl-6">
+                    <div className="text-xs text-stone-600 px-2.5">
                       <strong>Commercial:</strong> {row.commercial}
                     </div>
                   </div>

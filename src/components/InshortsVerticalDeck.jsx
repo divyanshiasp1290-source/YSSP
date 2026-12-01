@@ -218,8 +218,8 @@ export default function InshortsVerticalDeck({
 
     const onTouchStart = (e) => {
       lastTouchTimeRef.current = Date.now();
-      if (isBusyRef.current || e.touches.length !== 1) return;
-      if (e.target.closest('input, textarea, select')) return;
+      if (isBusyRef.current || !e.touches || e.touches.length !== 1) return;
+      if (e.target.closest('input, textarea, select, option, [data-no-swipe="true"]')) return;
       if (!gestureAxisRef) axisRef.current = null;
       const t = e.touches[0];
       gestureRef.current = {
@@ -234,7 +234,7 @@ export default function InshortsVerticalDeck({
     };
 
     const onTouchMove = (e) => {
-      if (!gestureRef.current.active || gestureRef.current.source !== 'touch' || e.touches.length !== 1) {
+      if (!gestureRef.current.active || gestureRef.current.source !== 'touch' || !e.touches || e.touches.length !== 1) {
         return;
       }
       const t = e.touches[0];
@@ -363,6 +363,17 @@ export default function InshortsVerticalDeck({
         gestureRef.current.lastDeltaY = 0;
         setDragY(0);
         return;
+      }
+
+      const scroller = gestureRef.current.scrollableEl;
+      if (scroller && scroller.scrollHeight > scroller.clientHeight + 4) {
+        const atTop = scroller.scrollTop <= 2;
+        const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2;
+        if ((dy < 0 && !atBottom) || (dy > 0 && !atTop)) {
+          gestureRef.current.lastDeltaY = 0;
+          setDragY(0);
+          return;
+        }
       }
 
       if (currentIndex === 0 && dy > 0) {
@@ -551,7 +562,7 @@ export default function InshortsVerticalDeck({
       tabIndex={0}
       style={
         fillHeight
-          ? { height: stageHeight ? `${stageHeight}px` : 'calc(100dvh - 104px)' }
+          ? { height: stageHeight ? `${stageHeight}px` : 'calc(100dvh - 70px)' }
           : undefined
       }
       className={`relative w-full flex flex-col bg-[#FAF7F2] overflow-hidden select-none focus:outline-none ${
@@ -609,6 +620,7 @@ export default function InshortsVerticalDeck({
       {/* Full-Screen Card Stage */}
       <div
         ref={stageRef}
+        onDragStart={(e) => e.preventDefault()}
         className="relative flex-1 w-full overflow-hidden"
         style={{ touchAction: 'none', overscrollBehaviorX: 'contain' }}
       >
@@ -616,20 +628,20 @@ export default function InshortsVerticalDeck({
       </div>
 
       {/* Subtle Bottom Swipe Cue */}
-      <div className="shrink-0 flex items-center justify-between px-4 py-2 bg-[#FAF7F2] border-t border-stone-200/70">
+      <div className="shrink-0 flex items-center justify-between gap-2 px-4 py-2 bg-[#FAF7F2] border-t border-stone-200/70">
         {displayIndex < totalCards - 1 ? (
-          <span className="text-xs font-medium text-stone-600 inline-flex items-center gap-1">
-            <ChevronUp className="w-3.5 h-3.5 text-[#8E620F]" aria-hidden="true" />
+          <span className="text-[11px] font-medium text-stone-600 inline-flex items-center gap-1 whitespace-nowrap">
+            <ChevronUp className="w-3.5 h-3.5 text-[#8E620F] shrink-0" aria-hidden="true" />
             <span>Swipe up for next</span>
           </span>
         ) : (
           <button
             type="button"
             onClick={() => onReachEnd && onReachEnd()}
-            className="text-xs font-bold text-[#183D32] hover:text-[#8E620F] inline-flex items-center gap-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#183D32] rounded"
+            className="text-xs font-bold text-[#183D32] hover:text-[#8E620F] inline-flex items-center gap-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#183D32] rounded whitespace-nowrap"
           >
             <span>{endActionLabel}</span>
-            <ChevronDown className="w-3.5 h-3.5 text-[#8E620F]" aria-hidden="true" />
+            <ChevronDown className="w-3.5 h-3.5 text-[#8E620F] shrink-0" aria-hidden="true" />
           </button>
         )}
 
@@ -643,11 +655,15 @@ export default function InshortsVerticalDeck({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => goToIndex(i)}
-                className={`h-1.5 rounded-full transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#183D32] ${
-                  isActive ? 'w-5 bg-[#D49B28]' : 'w-1.5 bg-stone-300 hover:bg-stone-400'
-                }`}
+                className="py-1.5 px-0.5 flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#183D32] rounded"
                 aria-label={`Go to card ${i + 1}`}
-              />
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all ${
+                    isActive ? 'w-5 bg-[#D49B28]' : 'w-1.5 bg-stone-300 hover:bg-stone-400'
+                  }`}
+                />
+              </button>
             );
           })}
         </div>

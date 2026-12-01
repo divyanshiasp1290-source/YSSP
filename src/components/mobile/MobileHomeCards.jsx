@@ -45,13 +45,13 @@ export default function MobileHomeCards({ onOpenEnquiry, onReachEnd, isActivePag
               </div>
             </div>
 
-            <div className="flex-1 min-h-0 px-5 py-3.5 flex flex-col justify-between overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
+            <div className="flex-1 min-h-0 px-4 sm:px-5 py-3.5 flex flex-col justify-between overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
               <div className="space-y-2">
                 <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#E3EADF] text-[#183D32] text-xs font-semibold">
                   100% Pure Australian Raw Honey
                 </span>
 
-                <h1 className="text-2xl font-extrabold text-[#183D32] tracking-tight leading-[1.15]">
+                <h1 className="text-[22px] sm:text-2xl font-extrabold text-[#183D32] tracking-tight leading-[1.18]">
                   Pure Australian Honey.{' '}
                   <span className="text-[#8E620F] block">
                     Raw, Unheated &amp; Untouched.
@@ -157,8 +157,8 @@ export default function MobileHomeCards({ onOpenEnquiry, onReachEnd, isActivePag
               />
             </div>
 
-            <div className="flex-1 min-h-0 px-5 py-3.5 flex flex-col justify-between overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
-              <div className="space-y-2">
+            <div className="flex-1 min-h-0 px-4 sm:px-5 py-3.5 flex flex-col justify-between overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
+              <div className="space-y-2.5">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-widest text-[#8E620F] block">
                     Pure Natural Harvests
@@ -175,11 +175,20 @@ export default function MobileHomeCards({ onOpenEnquiry, onReachEnd, isActivePag
                       to={`/products/${honey.id}`}
                       className="flex items-center justify-between gap-3 p-2.5 rounded-2xl bg-white border border-stone-200/90 hover:border-[#D49B28] transition-colors"
                     >
-                      <div className="min-w-0">
-                        <h3 className="text-sm font-bold text-[#183D32] truncate">{honey.name}</h3>
-                        <p className="text-xs text-stone-600 truncate">
-                          {honey.packSizes.slice(0, 3).join(' • ')}
-                        </p>
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-11 h-11 rounded-xl overflow-hidden bg-[#F4EEDF] border border-stone-200/80 shrink-0">
+                          <img
+                            src={honey.image}
+                            alt={honey.name}
+                            className="w-full h-full object-cover object-center"
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="text-sm font-bold text-[#183D32] truncate">{honey.name}</h3>
+                          <p className="text-xs text-stone-600 truncate">
+                            {honey.packSizes.slice(0, 3).join(' • ')}
+                          </p>
+                        </div>
                       </div>
                       <ArrowRight className="w-4 h-4 text-[#8E620F] shrink-0" aria-hidden="true" />
                     </Link>
@@ -209,8 +218,8 @@ export default function MobileHomeCards({ onOpenEnquiry, onReachEnd, isActivePag
               />
             </div>
 
-            <div className="flex-1 min-h-0 px-5 py-3.5 flex flex-col justify-between overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
-              <div className="space-y-2">
+            <div className="flex-1 min-h-0 px-4 sm:px-5 py-3.5 flex flex-col justify-between overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
+              <div className="space-y-2.5">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-widest text-[#8E620F] block">
                     Artisan Comb &amp; Food-Service Supply
@@ -225,16 +234,25 @@ export default function MobileHomeCards({ onOpenEnquiry, onReachEnd, isActivePag
                     <Link
                       key={honey.id}
                       to={`/products/${honey.id}`}
-                      className="block p-3 rounded-2xl bg-white border border-stone-200/90 hover:border-[#D49B28] transition-colors"
+                      className="flex items-center gap-3 p-3 rounded-2xl bg-white border border-stone-200/90 hover:border-[#D49B28] transition-colors"
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-sm font-bold text-[#183D32]">{honey.name}</h3>
-                        <ArrowRight className="w-4 h-4 text-[#8E620F] shrink-0" aria-hidden="true" />
+                      <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#F4EEDF] border border-stone-200/80 shrink-0">
+                        <img
+                          src={honey.image}
+                          alt={honey.name}
+                          className="w-full h-full object-cover object-center"
+                        />
                       </div>
-                      <p className="text-xs font-semibold text-[#8E620F] mt-0.5">{honey.subtitle}</p>
-                      <p className="text-xs text-stone-600 mt-0.5">
-                        {honey.packSizes.slice(0, 3).join(' • ')}
-                      </p>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="text-sm font-bold text-[#183D32] truncate">{honey.name}</h3>
+                          <ArrowRight className="w-4 h-4 text-[#8E620F] shrink-0" aria-hidden="true" />
+                        </div>
+                        <p className="text-xs font-semibold text-[#8E620F] mt-0.5 truncate">{honey.subtitle}</p>
+                        <p className="text-xs text-stone-600 mt-0.5 truncate">
+                          {honey.packSizes.slice(0, 3).join(' • ')}
+                        </p>
+                      </div>
                     </Link>
                   ))}
                 </div>

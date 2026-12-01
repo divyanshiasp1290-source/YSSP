@@ -113,7 +113,7 @@ export default function ServiceDetail({ onOpenEnquiry }) {
     <div className="bg-[#FAF7F2] text-[#292D28] min-h-screen py-8 sm:py-12">
       {/* 1. BREADCRUMBS */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-stone-600 font-medium">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-stone-600 font-medium">
           <Link to="/" className="hover:text-[#183D32] transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#183D32]">Home</Link>
           <ChevronRight className="w-3.5 h-3.5 text-stone-500" aria-hidden="true" />
           <Link to="/services" className="hover:text-[#183D32] transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#183D32]">Services</Link>
@@ -369,7 +369,7 @@ export default function ServiceDetail({ onOpenEnquiry }) {
 
           {/* RIGHT COLUMN: STICKY ENQUIRY CARD (5 COLS) */}
           <div className="lg:col-span-5">
-            <div className="sticky top-24 space-y-6">
+            <div className="sticky top-28 space-y-6">
               
               {/* Direct Enquiry Form Card */}
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200/90 shadow-md">

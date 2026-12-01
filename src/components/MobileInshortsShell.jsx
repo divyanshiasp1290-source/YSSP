@@ -179,8 +179,8 @@ export default function MobileInshortsShell({ onOpenEnquiry }) {
     const onTouchStart = (e) => {
       lastTouchTimeRef.current = Date.now();
       gestureAxisRef.current = null;
-      if (isBusyRef.current || e.touches.length !== 1) return;
-      if (e.target.closest('input, textarea, select')) return;
+      if (isBusyRef.current || !e.touches || e.touches.length !== 1) return;
+      if (e.target.closest('input, textarea, select, option, [data-no-swipe="true"]')) return;
       const t = e.touches[0];
       gestureRef.current = {
         active: true,
@@ -193,7 +193,7 @@ export default function MobileInshortsShell({ onOpenEnquiry }) {
     };
 
     const onTouchMove = (e) => {
-      if (!gestureRef.current.active || gestureRef.current.source !== 'touch' || e.touches.length !== 1) {
+      if (!gestureRef.current.active || gestureRef.current.source !== 'touch' || !e.touches || e.touches.length !== 1) {
         return;
       }
       const t = e.touches[0];
@@ -367,7 +367,7 @@ export default function MobileInshortsShell({ onOpenEnquiry }) {
       case '/about':
         return <MobileAboutCards {...sharedProps} />;
       case '/products':
-        return <MobileProductsCards {...sharedProps} />;
+        return <MobileProductsCards onOpenEnquiry={onOpenEnquiry} {...sharedProps} />;
       case '/services':
         return <MobileServicesCards {...sharedProps} />;
       case '/quality':
@@ -422,12 +422,12 @@ export default function MobileInshortsShell({ onOpenEnquiry }) {
     <div>
       <div
         ref={wrapperRef}
-        style={{ height: shellHeight ? `${shellHeight}px` : 'calc(100dvh - 104px)' }}
+        style={{ height: shellHeight ? `${shellHeight}px` : 'calc(100dvh - 70px)' }}
         className="relative w-full flex flex-col bg-[#FAF7F2] overflow-hidden"
       >
         {/* Top Horizontal Page Bar */}
         <div
-          className="shrink-0 bg-[#102B23] text-white border-b border-[#295F50]/60 px-2 py-1.5 flex items-center gap-1"
+          className="shrink-0 bg-[#102B23] text-white border-b border-[#295F50]/60 px-1.5 py-1.5 flex items-center gap-1"
           role="tablist"
           aria-label="Website pages"
         >
@@ -435,7 +435,7 @@ export default function MobileInshortsShell({ onOpenEnquiry }) {
             type="button"
             onClick={() => runHorizontalTransition(currentIndex, currentIndex - 1, 0, true)}
             disabled={displayIndex === 0}
-            className={`p-1 rounded-full shrink-0 ${
+            className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors ${
               displayIndex === 0 ? 'opacity-25 cursor-not-allowed' : 'text-[#D49B28] hover:bg-[#183D32] cursor-pointer'
             }`}
             aria-label="Previous page"
@@ -443,7 +443,7 @@ export default function MobileInshortsShell({ onOpenEnquiry }) {
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           </button>
 
-          <div className="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar px-1">
+          <div className="flex-1 flex items-center gap-1 overflow-x-auto no-scrollbar px-0.5">
             {PAGES.map((page, idx) => {
               const isActive = idx === displayIndex;
               return (
@@ -456,9 +456,9 @@ export default function MobileInshortsShell({ onOpenEnquiry }) {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => runHorizontalTransition(currentIndex, idx, 0, true)}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-colors shrink-0 cursor-pointer ${
+                  className={`px-2.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors shrink-0 cursor-pointer ${
                     isActive
-                      ? 'bg-[#D49B28] text-[#102B23] font-bold'
+                      ? 'bg-[#D49B28] text-[#102B23] font-bold shadow-2xs'
                       : 'text-[#E3EADF] hover:bg-[#183D32]'
                   }`}
                 >
@@ -472,7 +472,7 @@ export default function MobileInshortsShell({ onOpenEnquiry }) {
             type="button"
             onClick={() => runHorizontalTransition(currentIndex, currentIndex + 1, 0, true)}
             disabled={displayIndex === PAGES.length - 1}
-            className={`p-1 rounded-full shrink-0 ${
+            className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors ${
               displayIndex === PAGES.length - 1
                 ? 'opacity-25 cursor-not-allowed'
                 : 'text-[#D49B28] hover:bg-[#183D32] cursor-pointer'
@@ -486,6 +486,7 @@ export default function MobileInshortsShell({ onOpenEnquiry }) {
         {/* Full-Screen Horizontal Page Stage */}
         <div
           ref={stageRef}
+          onDragStart={(e) => e.preventDefault()}
           className="relative flex-1 w-full overflow-hidden"
           style={{ touchAction: 'none', overscrollBehaviorX: 'contain' }}
         >

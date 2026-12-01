@@ -372,7 +372,7 @@ export default function MobileServicesCards({ onReachEnd, isActivePage, gestureA
 
       case 'form':
         return (
-          <article className="h-full w-full flex flex-col bg-[#FAF7F2] px-5 py-4 overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
+          <article className="h-full w-full flex flex-col bg-[#FAF7F2] px-4 sm:px-5 py-4 overflow-y-auto" data-card-scroll="true" style={{ touchAction: 'pan-y' }}>
             <div className="mb-3">
               <span className="text-xs font-bold uppercase tracking-widest text-[#8E620F] block">
                 Wholesale Account &amp; Direct Trade Enquiry
@@ -391,7 +391,7 @@ export default function MobileServicesCards({ onReachEnd, isActivePage, gestureA
                 <h3 className="text-lg font-bold text-[#183D32]">
                   Commercial Enquiry Summary Recorded Locally
                 </h3>
-                <p className="text-xs text-stone-700">
+                <p className="text-xs text-stone-700 leading-relaxed">
                   Thank you, <strong>{formData.fullName}</strong>. Email{' '}
                   <a href={`mailto:${BRAND_INFO.emails.wholesale}?subject=${encodeURIComponent(`Commercial Enquiry ${submissionRef}`)}`} className="font-bold text-[#183D32] underline">
                     {BRAND_INFO.emails.wholesale}
@@ -400,176 +400,216 @@ export default function MobileServicesCards({ onReachEnd, isActivePage, gestureA
                 </p>
                 <button
                   type="button"
-                  onClick={() => setIsSubmitted(false)}
-                  className="px-5 py-2.5 rounded-full bg-[#183D32] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+                  onClick={() => {
+                    setIsSubmitted(false);
+                    setErrorSummary('');
+                  }}
+                  className="px-5 py-2.5 rounded-full bg-[#183D32] text-white text-xs font-bold uppercase tracking-wider cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#183D32]"
                 >
                   Prepare Another Enquiry
                 </button>
               </div>
             ) : (
               <form onSubmit={handleFormSubmit} className="space-y-3 pb-4" noValidate>
+                <div aria-live="polite" className="sr-only">
+                  {errorSummary}
+                </div>
+
                 {errorSummary && (
-                  <div role="alert" className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0" />
+                  <div role="alert" className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>{errorSummary}</span>
                   </div>
                 )}
 
                 <div>
-                  <label htmlFor="msrv-fullName" className="block text-xs font-bold uppercase text-[#183D32] mb-1">
+                  <label htmlFor="msrv-fullName" className="block text-xs font-bold uppercase tracking-wider text-[#183D32] mb-1">
                     Full Name <span className="text-red-600">*</span>
                   </label>
                   <input
                     id="msrv-fullName"
                     type="text"
                     required
+                    aria-invalid={Boolean(formErrors.fullName)}
+                    aria-describedby={formErrors.fullName ? 'msrv-fullName-err' : undefined}
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                     placeholder="e.g. Liam Turner"
-                    className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm text-stone-800 ${
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-base sm:text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-[#183D32] ${
                       formErrors.fullName ? 'border-red-500' : 'border-stone-300'
                     }`}
                   />
-                  {formErrors.fullName && <p className="text-xs text-red-700 mt-1">{formErrors.fullName}</p>}
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div>
-                    <label htmlFor="msrv-company" className="block text-xs font-bold uppercase text-[#183D32] mb-1">
-                      Company
-                    </label>
-                    <input
-                      id="msrv-company"
-                      type="text"
-                      value={formData.companyName}
-                      onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-                      placeholder="Trading name"
-                      className="w-full px-3 py-2.5 rounded-xl bg-white border border-stone-300 text-sm text-stone-800"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="msrv-abn" className="block text-xs font-bold uppercase text-[#183D32] mb-1">
-                      ABN / ACN
-                    </label>
-                    <input
-                      id="msrv-abn"
-                      type="text"
-                      value={formData.abnAcn}
-                      onChange={(e) => setFormData({ ...formData, abnAcn: e.target.value })}
-                      placeholder="Optional"
-                      className={`w-full px-3 py-2.5 rounded-xl bg-white border text-sm text-stone-800 ${
-                        formErrors.abnAcn ? 'border-red-500' : 'border-stone-300'
-                      }`}
-                    />
-                    {formErrors.abnAcn && <p className="text-xs text-red-700 mt-1">{formErrors.abnAcn}</p>}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div>
-                    <label htmlFor="msrv-email" className="block text-xs font-bold uppercase text-[#183D32] mb-1">
-                      Email <span className="text-red-600">*</span>
-                    </label>
-                    <input
-                      id="msrv-email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="name@company.com"
-                      className={`w-full px-3 py-2.5 rounded-xl bg-white border text-sm text-stone-800 ${
-                        formErrors.email ? 'border-red-500' : 'border-stone-300'
-                      }`}
-                    />
-                    {formErrors.email && <p className="text-xs text-red-700 mt-1">{formErrors.email}</p>}
-                  </div>
-                  <div>
-                    <label htmlFor="msrv-phone" className="block text-xs font-bold uppercase text-[#183D32] mb-1">
-                      Phone <span className="text-red-600">*</span>
-                    </label>
-                    <input
-                      id="msrv-phone"
-                      type="tel"
-                      required
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="+61 400..."
-                      className={`w-full px-3 py-2.5 rounded-xl bg-white border text-sm text-stone-800 ${
-                        formErrors.phone ? 'border-red-500' : 'border-stone-300'
-                      }`}
-                    />
-                    {formErrors.phone && <p className="text-xs text-red-700 mt-1">{formErrors.phone}</p>}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div>
-                    <label htmlFor="msrv-variety" className="block text-xs font-bold uppercase text-[#183D32] mb-1">
-                      Honey Variety
-                    </label>
-                    <select
-                      id="msrv-variety"
-                      value={formData.honeyVariety}
-                      onChange={(e) => setFormData({ ...formData, honeyVariety: e.target.value })}
-                      className="w-full px-2.5 py-2.5 rounded-xl bg-white border border-stone-300 text-xs text-stone-800"
-                    >
-                      <option value="Raw Wild Forest Honey">Raw Wild Forest Honey</option>
-                      <option value="Pure Raw Eucalyptus Honey">Pure Eucalyptus Honey</option>
-                      <option value="Raw Wildflower Blossom Honey">Wildflower Blossom Honey</option>
-                      <option value="100% Raw Cut Honeycomb">Raw Cut Honeycomb</option>
-                      <option value="Commercial Bush Blend">Commercial Bush Blend</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label htmlFor="msrv-format" className="block text-xs font-bold uppercase text-[#183D32] mb-1">
-                      Format
-                    </label>
-                    <select
-                      id="msrv-format"
-                      value={formData.packagingFormat}
-                      onChange={(e) => setFormData({ ...formData, packagingFormat: e.target.value })}
-                      className="w-full px-2.5 py-2.5 rounded-xl bg-white border border-stone-300 text-xs text-stone-800"
-                    >
-                      <option value="Retail Glass Jars">Retail Glass Jars</option>
-                      <option value="Food Service Pails">Food Service Pails</option>
-                      <option value="Industrial Export Drums">Export Drums (300kg)</option>
-                      <option value="Intermediate Bulk Totes (IBC)">IBC Totes (1,400kg)</option>
-                      <option value="Custom Packaging / Combination Pallet">Custom / Mixed Pallet</option>
-                    </select>
-                  </div>
+                  {formErrors.fullName && (
+                    <p id="msrv-fullName-err" role="alert" className="text-xs text-red-700 mt-1 flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{formErrors.fullName}</span>
+                    </p>
+                  )}
                 </div>
 
                 <div>
-                  <label htmlFor="msrv-message" className="block text-xs font-bold uppercase text-[#183D32] mb-1">
+                  <label htmlFor="msrv-company" className="block text-xs font-bold uppercase tracking-wider text-[#183D32] mb-1">
+                    Company / Trading Name <span className="text-stone-500 font-normal normal-case">(Optional)</span>
+                  </label>
+                  <input
+                    id="msrv-company"
+                    type="text"
+                    value={formData.companyName}
+                    onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
+                    placeholder="Trading name"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-base sm:text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-[#183D32]"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="msrv-abn" className="block text-xs font-bold uppercase tracking-wider text-[#183D32] mb-1">
+                    ABN / ACN <span className="text-stone-500 font-normal normal-case">(Optional)</span>
+                  </label>
+                  <input
+                    id="msrv-abn"
+                    type="text"
+                    inputMode="numeric"
+                    aria-invalid={Boolean(formErrors.abnAcn)}
+                    aria-describedby={formErrors.abnAcn ? 'msrv-abn-err' : undefined}
+                    value={formData.abnAcn}
+                    onChange={(e) => setFormData({ ...formData, abnAcn: e.target.value })}
+                    placeholder="e.g. 51 824 753 556"
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-base sm:text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-[#183D32] ${
+                      formErrors.abnAcn ? 'border-red-500' : 'border-stone-300'
+                    }`}
+                  />
+                  {formErrors.abnAcn && (
+                    <p id="msrv-abn-err" role="alert" className="text-xs text-red-700 mt-1 flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{formErrors.abnAcn}</span>
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="msrv-email" className="block text-xs font-bold uppercase tracking-wider text-[#183D32] mb-1">
+                    Business Email <span className="text-red-600">*</span>
+                  </label>
+                  <input
+                    id="msrv-email"
+                    type="email"
+                    required
+                    aria-invalid={Boolean(formErrors.email)}
+                    aria-describedby={formErrors.email ? 'msrv-email-err' : undefined}
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    placeholder="name@company.com"
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-base sm:text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-[#183D32] ${
+                      formErrors.email ? 'border-red-500' : 'border-stone-300'
+                    }`}
+                  />
+                  {formErrors.email && (
+                    <p id="msrv-email-err" role="alert" className="text-xs text-red-700 mt-1 flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{formErrors.email}</span>
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="msrv-phone" className="block text-xs font-bold uppercase tracking-wider text-[#183D32] mb-1">
+                    Phone Number <span className="text-red-600">*</span>
+                  </label>
+                  <input
+                    id="msrv-phone"
+                    type="tel"
+                    required
+                    aria-invalid={Boolean(formErrors.phone)}
+                    aria-describedby={formErrors.phone ? 'msrv-phone-err' : undefined}
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    placeholder="+61 400 000 000"
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-base sm:text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-[#183D32] ${
+                      formErrors.phone ? 'border-red-500' : 'border-stone-300'
+                    }`}
+                  />
+                  {formErrors.phone && (
+                    <p id="msrv-phone-err" role="alert" className="text-xs text-red-700 mt-1 flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{formErrors.phone}</span>
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="msrv-variety" className="block text-xs font-bold uppercase tracking-wider text-[#183D32] mb-1">
+                    Honey Variety
+                  </label>
+                  <select
+                    id="msrv-variety"
+                    value={formData.honeyVariety}
+                    onChange={(e) => setFormData({ ...formData, honeyVariety: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-base sm:text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-[#183D32]"
+                  >
+                    <option value="Raw Wild Forest Honey">Raw Wild Forest Honey</option>
+                    <option value="Pure Raw Eucalyptus Honey">Pure Eucalyptus Honey</option>
+                    <option value="Raw Wildflower Blossom Honey">Wildflower Blossom Honey</option>
+                    <option value="100% Raw Cut Honeycomb">Raw Cut Honeycomb</option>
+                    <option value="Commercial Bush Blend">Commercial Bush Blend</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="msrv-format" className="block text-xs font-bold uppercase tracking-wider text-[#183D32] mb-1">
+                    Packaging Format
+                  </label>
+                  <select
+                    id="msrv-format"
+                    value={formData.packagingFormat}
+                    onChange={(e) => setFormData({ ...formData, packagingFormat: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-base sm:text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-[#183D32]"
+                  >
+                    <option value="Retail Glass Jars">Retail Glass Jars</option>
+                    <option value="Food Service Pails">Food Service Pails</option>
+                    <option value="Industrial Export Drums">Export Drums (300kg)</option>
+                    <option value="Intermediate Bulk Totes (IBC)">IBC Totes (1,400kg)</option>
+                    <option value="Custom Packaging / Combination Pallet">Custom / Mixed Pallet</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="msrv-message" className="block text-xs font-bold uppercase tracking-wider text-[#183D32] mb-1">
                     Supply Details &amp; Destination <span className="text-red-600">*</span>
                   </label>
                   <textarea
                     id="msrv-message"
-                    rows={2}
+                    rows={3}
                     required
+                    aria-invalid={Boolean(formErrors.message)}
+                    aria-describedby={formErrors.message ? 'msrv-message-err' : undefined}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Delivery location, lead time, or packaging notes..."
-                    className={`w-full px-3.5 py-2 rounded-xl bg-white border text-sm text-stone-800 ${
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-base sm:text-sm text-stone-800 focus-visible:outline-2 focus-visible:outline-[#183D32] ${
                       formErrors.message ? 'border-red-500' : 'border-stone-300'
                     }`}
                   />
-                  {formErrors.message && <p className="text-xs text-red-700 mt-1">{formErrors.message}</p>}
+                  {formErrors.message && (
+                    <p id="msrv-message-err" role="alert" className="text-xs text-red-700 mt-1 flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{formErrors.message}</span>
+                    </p>
+                  )}
                 </div>
 
-                <label className="flex items-center gap-2 text-xs text-stone-700 cursor-pointer">
+                <label className="flex items-center gap-2.5 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-xs text-stone-700 cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={formData.requestSample}
                     onChange={(e) => setFormData({ ...formData, requestSample: e.target.checked })}
-                    className="w-4 h-4 accent-[#183D32]"
+                    className="w-4 h-4 accent-[#183D32] rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#183D32]"
                   />
                   <span>Request Sample Pack &amp; Batch COA</span>
                 </label>
 
                 <button
                   type="submit"
-                  className="w-full py-3 px-6 rounded-full bg-[#183D32] hover:bg-[#102B23] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full min-h-[44px] py-3 px-6 rounded-full bg-[#183D32] hover:bg-[#102B23] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#183D32]"
                 >
                   <span>Submit Commercial Enquiry</span>
                   <Send className="w-3.5 h-3.5 text-[#D49B28]" aria-hidden="true" />

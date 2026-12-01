@@ -91,17 +91,17 @@ export default function Products() {
       </section>
 
       {/* 2. CATEGORY FILTER BAR */}
-      <section className="bg-white border-b border-stone-200/80 sticky top-[73px] z-30 shadow-2xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-4">
-            <div className="flex items-center gap-2.5 shrink-0">
-              <SlidersHorizontal className="w-5 h-5 text-[#8E620F] shrink-0" aria-hidden="true" />
-              <span className="text-sm font-bold uppercase tracking-wider text-[#183D32]">
+      <section className="bg-white border-b border-stone-200/80 sticky top-[71px] md:top-[104px] z-30 shadow-2xs">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 md:gap-4">
+            <div className="flex items-center gap-2 shrink-0">
+              <SlidersHorizontal className="w-4 h-4 text-[#8E620F] shrink-0" aria-hidden="true" />
+              <span className="text-xs font-bold uppercase tracking-wider text-[#183D32]">
                 Categories:
               </span>
             </div>
 
-            <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar md:flex-wrap md:overflow-visible pb-1 md:pb-0">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar md:flex-wrap md:overflow-visible pb-1 md:pb-0">
               {categories.map((cat) => {
                 const count =
                   cat.id === 'all'
@@ -112,7 +112,7 @@ export default function Products() {
                     key={cat.id}
                     type="button"
                     onClick={() => setActiveCategory(cat.id)}
-                    className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#183D32] ${
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#183D32] ${
                       activeCategory === cat.id
                         ? 'bg-[#183D32] text-white shadow-xs'
                         : 'bg-[#FAF7F2] text-stone-700 hover:bg-stone-200/80 border border-stone-300'
